@@ -1,52 +1,39 @@
 # Laravel E-Commerce Application
 
-  
-
 ## Requirements
-
-  
 
 Please ensure the following are installed:
 
-* Docker desktop
-
-  
+* Docker Desktop
+* Node.js 22+ and npm
 
 ## Setup
 
 Run the following commands in the ROOT FOLDER of this project to get the project up and running:
 
-  
+1. `docker compose up -d --build site` : this builds and runs the necessary containers.
+2. `docker compose run --rm composer install` : this installs the PHP packages (into `src/vendor`) required for the laravel project.
+3. `docker compose run --rm artisan migrate` : this creates the database and database tables.
+4. `docker compose run --rm artisan db:seed` : this seeds the database with dummy data.
 
-1.  `docker compose up -d --build site` : this builds and runs the necessary containers.
+On older Linux setups, use `docker-compose`.
 
-2.  `docker compose run --rm composer install` : this installs the PHP packages (into `src/vendor`) required for the laravel project.
+When the above steps have been completed, you should be able to access the web application via http://localhost/ in a browser.
 
-3.  `docker compose run --rm artisan migrate` : this creates the database and database tables
+## How to run Cypress e2e tests
 
-4.  `docker compose run --rm artisan db:seed` : this seeds the database with dummy data
+### Prerequisites
 
-On linux, use `docker-compose`
+Install Node.js 22 or newer. The project uses Cypress 16, installed from the root `package.json`.
 
-  
+### How to run the tests
 
-When the above steps have been completed, then you should be able to access the web application via http://localhost/ in a browser
+Install the test dependencies from the root directory:
 
-  
+`npm install`
 
-## How to run Cypress e2e tests:
+Then run the tests from the root directory:
 
-  
+`npm test`
 
-# Prerequisites
-
-Install Node.js on your machine
-
-Install Cypress version 10. https://docs.cypress.io/guides/getting-started/installing-cypress
-
-  
-# How to run the tests
-
-Run the following command from the root directory
-
-`npx cypress run`
+You can also run `npx cypress run` directly.
