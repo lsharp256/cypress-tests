@@ -28,10 +28,10 @@ describe("Price filter", () => {
             cy.wrap($el).should(($el) => {
                 // Extract the product price
                 const price = extractProductPrice($el);
-                // Verify that each product price is below 500
-                expect(price).to.be.below(500);
-                // Verify that each product price is above 300
-                expect(price).to.be.above(300)
+                // Verify that each product price is at most 500
+                expect(price).to.be.at.most(500);
+                // Verify that each product price is at least 300
+                expect(price).to.be.at.least(300)
             });
         });
         

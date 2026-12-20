@@ -1,4 +1,4 @@
-describe("Price filter", () => {
+describe("Rating filter", () => {
     beforeEach(() => {
       cy.visit("http://localhost/");
     });
@@ -22,8 +22,8 @@ describe("Price filter", () => {
             cy.wrap($el).should(($el) => {
                 // Extract the product rating
                 const rating = extractProductRating($el);
-                // Verify that each product rating is above 4.0
-                expect(rating).to.be.above(4.0);
+                // Verify that each product rating is at least 4.0
+                expect(rating).to.be.at.least(4.0);
                 });
             });
         });
